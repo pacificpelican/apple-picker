@@ -59,24 +59,35 @@ Braces and brackets in this table describe alternatives, not literal URL charact
 - No authentication or authorization is apparent in the server routes. Do not expose this server or real financial data to an untrusted network without a security and reliability review.
 - There is no test script in [package.json](package.json). Features and calculations should be verified before relying on them for accounting.
 
-## Relationship to Quarter
+## Relationship to Kiwi Knife and Quarter
 
-[Quarter](https://github.com/pacificpelican/quarter) is a related accounting application, not a direct Git fork in the locally inspected histories: the repositories have no shared reachable commits. Quarter commit `e0947df` (July 22, 2019) explicitly describes importing the apple-picker accounting feature set through the kiwi-knife project. The apple-picker checkout reviewed here ends on July 10, 2019; Quarter's reviewed checkout continues through August 11, 2019. The projects have many corresponding components, but have since diverged.
+The relationship is a round trip, rather than a simple apple-picker-to-Quarter fork:
 
-| Area | apple-picker | Quarter |
-| --- | --- | --- |
-| Application | Next.js and Koa web app | Create React App UI, also packaged with Electron |
-| Data | Server-side LokiJS JSON file, accessed via Koa routes | LokiJS in browser storage, accessed directly by the UI; its accounting components use the `seisdb` database |
-| Core workflows | Accounting, mileage, time, clients and prospect tracking, invoice printout, browse/edit/delete | The same broad categories, adapted to a tabbed desktop/browser UI |
-| Reporting | Separate expense, revenue, time and mileage summaries | Adds Scorecard with revenue, expenses and unadjusted income, plus an all-data JSON viewer/export interface |
-| Other features | Server-backed generic database routes | Adds a browser-local notepad and a Settings message fetched from Sanity |
+1. **April-May 2019:** [Quarter](https://github.com/pacificpelican/quarter) started as an Electron/Create React App object browser. Its commit `e26f493` introduced local persistence; that snapshot identifies itself as version 0.5.0.
+2. **July 16:** [kiwi-knife](https://github.com/pacificpelican/kiwi-knife) started with commit `81d321f`, described as based on Quarter 0.5.0. Its README also calls the product Quarter. Of 40 matching file paths in those two snapshots, 39 have identical Git blobs.
+3. **July 16-22:** Kiwi Knife progressively incorporated apple-picker's accounting forms and views into that browser-storage app. For example, `a184827` explicitly credits apple-picker for the time feature; `372dc03` changes invoice lookup, and `8a14f6e` changes the stored record shape and Desk editing.
+4. **July 22:** Quarter commit `e0947df` describes importing the apple-picker accounting feature set via Kiwi Knife 0.9.7. Comparing that commit with the final Kiwi Knife checkout (`80a870d`), 105 of 116 matching paths have identical blobs.
+5. **July 23-August 11:** Quarter continued with schema-related fixes, UI changes, Scorecard/export, and other features. The apple-picker checkout reviewed here ends on July 10, Kiwi Knife on July 22, and Quarter on August 11, 2019.
 
-### Potential improvements to bring back
+The local repositories have no shared reachable Git commits between any pair. The commit messages and matching files support copying/importing code, not a Git merge or a single linear fork. The original Quarter and apple-picker also share object-browser/Desk ideas attributed in source comments to Seis and related projects; their full provenance has not been traced here.
 
-- **Invoice selection:** Quarter's invoice printout looks up `invoiceLocator` in its local database, instead of always returning the first cached invoice as apple-picker's endpoint does. This is a concrete candidate for an apple-picker fix, but Quarter's browser storage implementation cannot be copied directly into the Koa server.
-- **Reporting and export:** Quarter added Scorecard in commit `b725b2c` and an all-data view subsequently. Commit `eaaf52e` corrected that view to read the interactions and taxes collections; this fixes Quarter's own new export feature, rather than an equivalent existing apple-picker feature. Its displayed totals and export should still be independently validated.
-- **Presentation and editing:** Quarter includes later tab navigation, scoped form styles, and revised browsing/edit/delete interfaces. These are useful references, but require adaptation to apple-picker's routing and server APIs.
+| Area | apple-picker | Kiwi Knife 0.9.7 | Quarter 0.11.3 |
+| --- | --- | --- | --- |
+| Application | Next.js and Koa web app | Create React App and Electron, with accounting tabs and separate browser/edit routes | Same desktop/browser base, with broader tab navigation |
+| Data | Server-side LokiJS JSON file accessed through Koa | UI accesses LokiJS browser storage directly, primarily `seisdb` for accounting | Same browser-storage approach; separate from apple-picker's database |
+| Core workflows | Accounting, mileage, time, clients and prospect tracking, invoice printout, browse/edit/delete | Ports the same broad accounting categories and browser/edit/delete tools | Continues those categories with further UI and schema changes |
+| Reporting and notes | Separate expense, revenue, time and mileage summaries | Spiral notes and viewer; no Scorecard | Adds Scorecard and an all-data JSON viewer/export interface; replaces Spiral in navigation with a local-storage notepad |
+| Settings | Organization name and server-side organization records | Organization name in local storage | Organization name in local storage; adds a Settings message fetched from Sanity |
 
-The data stores are separate and their record shapes and identifiers should be compared before attempting any migration. This comparison is based on source and local Git history, not an exhaustive regression test; later dates alone do not establish that every Quarter behavior is better or correct. Dependency review and upgrades remain separate work.
+### Changes and caveats worth investigating
+
+- **Invoice selection originated in Kiwi Knife:** its `372dc03` adds lookup by `invoiceLocator`, and Quarter retains the approach. Apple-picker's endpoint instead returns the first cached invoice. This is a concrete fix candidate, but it needs a server-side implementation and tests rather than a direct copy of browser-storage code.
+- **Form lookups and schema:** Kiwi Knife `e8b69ab` adapted dropdowns to its local data API, but the later record-shape change left some forms reading `value[0]`. Quarter `6f26ad9` updates those accesses to `value` in several forms, including the pitch and time dropdowns. Apple-picker already uses `value` in those examples, so this is a fix for a Kiwi/Quarter migration regression, not evidence of the same missing fix in apple-picker.
+- **Time and linked records:** Kiwi Knife `8b1a576` adapted optional receivable creation for time entries to browser storage. Apple-picker already has that option through its own API; the implementation is different, not necessarily a new feature to port.
+- **Reporting and export:** Quarter added Scorecard in `b725b2c` and an all-data view subsequently. `eaaf52e` corrected that new view to read interactions and taxes; it is not a fix for an equivalent existing apple-picker feature. Validate totals and export before reuse.
+- **UI and editing:** Kiwi Knife introduced local Desk editing and deletion; Quarter subsequently revised deletion, tab navigation, and form styling. These are useful references, but need adaptation to apple-picker's routing and server APIs.
+- **Incomplete ports remain:** Kiwi Knife still has some old API calls and stale `value[0]` accesses. Both Kiwi Knife and Quarter retain `*chart2` files importing a missing `withChart` module, although their main accounting tabs use the older charts. Quarter's organization form also still attempts an apple-picker API request after setting local storage. Do not assume a copied component is ready to use.
+
+The data stores are separate and their record shapes and identifiers should be compared before attempting any migration. This comparison is based on source and local Git history, not an exhaustive regression test; later dates alone do not establish that every behavior works or is better. Dependency review and upgrades remain separate work.
 
 Originally scaffolded with [create-next-app](create-next-app-info.md).
