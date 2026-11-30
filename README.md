@@ -1,6 +1,10 @@
 # apple-picker
 
+<img src="apple-picker-logo.svg" alt="Industrial apple picker with an angled ladder reaching into an apple tree" width="560">
+
 A software tool for accountancy by [Dan McKeown](http://danmckeown.info) and [Alta Redwood](http://altaredwood.work), intended for small and medium-sized businesses.
+
+Licensed under the [ISC License](LICENSE).
 
 This is a legacy application. The descriptions below are based on a source review, not a complete functional or accounting audit.
 

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-labelledby="title description">
+  <title id="title">Apple Picker</title>
+  <desc id="description">An industrial orchard picker with a long, angled ladder reaching into an apple tree.</desc>
+  <rect x="4" y="4" width="632" height="292" rx="28" fill="#f3f6ed"/>
+  <circle cx="479" cy="111" r="76" fill="#e1ead7"/>
+  <path d="M37 252h567" fill="none" stroke="#c5d0bd" stroke-width="4" stroke-linecap="round"/>
+
+  <path d="M515 242l-1-87m0 29-34-33m34 19 34-32" fill="none" stroke="#775a44" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#4a7653">
+    <circle cx="471" cy="119" r="34"/>
+    <circle cx="500" cy="89" r="40"/>
+    <circle cx="542" cy="99" r="39"/>
+    <circle cx="559" cy="130" r="30"/>
+    <circle cx="515" cy="137" r="40"/>
+  </g>
+  <g fill="#d85343">
+    <circle cx="480" cy="113" r="9"/>
+    <circle cx="520" cy="91" r="9"/>
+    <circle cx="547" cy="125" r="9"/>
+    <circle cx="497" cy="145" r="9"/>
+  </g>
+  <g stroke="#385d40" stroke-width="3" stroke-linecap="round">
+    <path d="M480 104l2-5m38-17 2-5m25 39 2-5m-52 25 2-5"/>
+  </g>
+
+  <path d="M72 215h235l-16 20H91z" fill="#344b50"/>
+  <path d="M93 204h198l14 11H78z" fill="#d79c48" stroke="#344b50" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M166 204l48-65 61 65m-93 0 32-44 42 44" fill="#d79c48" stroke="#344b50" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="118" cy="235" r="19" fill="#344b50"/>
+  <circle cx="118" cy="235" r="8" fill="#d8e1d3"/>
+  <circle cx="270" cy="235" r="19" fill="#344b50"/>
+  <circle cx="270" cy="235" r="8" fill="#d8e1d3"/>
+
+  <path d="M75 186h100L407 76l9 18-236 112H75z" fill="#e8b25c" stroke="#344b50" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M78 192h99L410 82M78 200h101L414 90" fill="none" stroke="#344b50" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 191v10m29-10v10m29-10v10m43-18 5 10m25-24 5 10m25-24 5 10m25-24 5 10m25-24 5 10m25-24 5 10m25-24 5 10m25-24 5 10" fill="none" stroke="#344b50" stroke-width="4" stroke-linecap="round"/>
+  <path d="M400 76h52v15h-38z" fill="#e8b25c" stroke="#344b50" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M423 75V55h35v20m-18-20v20" fill="none" stroke="#344b50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M53 215h45v-25H53z" fill="#c36d40" stroke="#344b50" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M54 199h43m-33-8v23m22-23v23" fill="none" stroke="#9e5533" stroke-width="3"/>
+  <path d="M58 187c-2-6 2-10 7-10 4 0 6 3 6 6 1-4 4-6 8-6 5 0 8 4 7 10" fill="#d85343" stroke="#344b50" stroke-width="3" stroke-linejoin="round"/>
+</svg>
